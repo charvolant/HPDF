@@ -7,6 +7,19 @@
      effects (e.g. IO) can be interleaved with the construction of the
      document (#21)
    * Add `writePdfT`, `renderPdfT` and `liftPDF`
+   * `liftPDF` is the method of the new `MonadPDF` class, as `liftIO` is
+     the method of `MonadIO`. `PDFT m` is an instance, and so are
+     `ReaderT`, `ExceptT`, `MaybeT`, `IdentityT`, `ContT` and the lazy and
+     strict `StateT`, `WriterT` and `RWST` on top of an instance. Thus
+     `liftPDF` runs a `PDF` action in a stack of these transformers that
+     has `PDFT` below, without `lift` (#52)
+   * The library exposes all its modules, so that a user can import the
+     internal modules (for example `Graphics.PDF.Draw` and
+     `Graphics.PDF.LowLevel.Types`). An internal module gives only the
+     definitions that are in its export list, and its interface can change
+     in a minor version. The cabal file gives the list of the internal
+     modules. `Graphics.PDF.Typesetting.StandardStyle` is now a public
+     module: `Graphics.PDF.Typesetting` exports all its definitions.
    * Rename `runPdf` to `writePdf` and `pdfByteString` to `renderPdf`. The old
      names are kept as deprecated aliases
    * Add a step by step interface: `emptyPdfBuilder`, `stepPDF`, `stepPDFT`
@@ -56,6 +69,8 @@
      where the line can break, and it is not shown in other positions.
    * `wordSpace` has no effect with a two-byte (TrueType) font: this is
      how the Tw operator works.
+   * `Graphics.PDF.Typesetting` exports `containerParaTolerance`, so that a
+     new container can be made from the values of an existing one (#51)
    * PDF/A-3b output, `Graphics.PDF.Archive`: `setPDFA (pdfa3b icc)` writes,
      when the document is saved, an uncompressed XMP metadata stream
      (pdfaid, Dublin Core title/creator/description, pdf:Producer, and any
@@ -310,6 +325,9 @@
      mark). Before, it read them as ISO Latin 1: it did not find an
      existing field whose name has a character such as a bullet, and it
      added a second field with the same name.
+   * Documentation: the `docs` directory has tutorials, how-to guides,
+     reference pages and explanations for all the features. The README
+     is now short, and it links to them.
 
 ## 1.8
 

@@ -18,6 +18,12 @@ description:
   Have a look at the "Graphics.PDF.Documentation" module to see
   how to use it. Or, download the package and look at the test.hs file in the Test
   folder. That file is giving an example of each feature.
+  .
+  The library also exposes its internal modules (for example
+  "Graphics.PDF.Draw" and the modules below @Graphics.PDF.LowLevel@), so
+  that a user can import them. An internal module gives only the
+  definitions that are in its export list, and its interface can change in
+  a minor version. The cabal file gives the list of the internal modules.
 extra-source-files:
   Test/logo.jpg
   Test/encrypted/README
@@ -32,6 +38,11 @@ extra-source-files:
   Test/sign.hs
   Test/rewrite.hs
   README.md
+  docs/*.md
+  docs/tutorials/*.md
+  docs/how-to/*.md
+  docs/reference/*.md
+  docs/explanation/*.md
   changelog.md
   Core14_AFMs/Courier-Bold.afm
   Core14_AFMs/Helvetica-BoldOblique.afm
@@ -91,6 +102,7 @@ Test-Suite HPDF-Tests
                      bytestring,
                      containers,
                      directory,
+                     mtl,
                      text,
                      zlib
   Default-language:  Haskell2010
@@ -167,6 +179,7 @@ library
       zlib >= 0.6, 
       binary >= 0.4, 
       mtl,
+      transformers,
       vector >=0.10,
       errors,
       base64-bytestring >= 0.1,
@@ -214,7 +227,10 @@ library
      Graphics.PDF.File
      Graphics.PDF.OptionalContent
      Graphics.PDF.Structure
-  Other-Modules:
+     Graphics.PDF.Typesetting.StandardStyle
+     -- The modules below are the internal modules of the library. They are
+     -- exposed so that a user can import them, but their interfaces can
+     -- change in a minor version.
      Graphics.PDF.LowLevel.Types
      Graphics.PDF.LowLevel.OptionalContent
      Graphics.PDF.LowLevel.Layers
@@ -253,6 +269,5 @@ library
      Graphics.PDF.Typesetting.Box
      Graphics.PDF.Typesetting.Layout
      Graphics.PDF.LowLevel.Serializer
-     Graphics.PDF.Typesetting.StandardStyle
      Graphics.PDF.Fonts.AFMParser
      Graphics.PDF.Fonts.Encoding
